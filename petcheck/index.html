@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetCheck: cat or dog, answered on your phone</title>
+<meta name="description" content="PetCheck is a free Android app that tells a cat from a dog using a small AI model that runs entirely on your phone. No account, no ads, no internet access.">
+<meta property="og:title" content="PetCheck">
+<meta property="og:description" content="Cat or dog, answered on your phone. Offline, free, nothing collected.">
+<meta property="og:url" content="https://williemaize.com/petcheck/">
+<link rel="canonical" href="https://williemaize.com/petcheck/">
+<link rel="stylesheet" href="/petcheck/style.css">
+</head>
+<body>
+<div class="band">
+  <header>
+    <div class="icon"><svg viewBox="0 0 108 108" width="64" height="64" aria-hidden="true"><g fill="#00274C" transform="translate(5.4 5.4) scale(.9)"><path d="M54,52 C44,52 36,62 36,70 C36,77 42,79 47,77 C50,76 52,75 54,75 C56,75 58,76 61,77 C66,79 72,77 72,70 C72,62 64,52 54,52 Z"/><ellipse cx="39" cy="48" rx="6" ry="7.5"/><ellipse cx="48" cy="38" rx="6.5" ry="8"/><ellipse cx="60" cy="38" rx="6.5" ry="8"/><ellipse cx="69" cy="48" rx="6" ry="7.5"/></g></svg></div>
+    <h1>PetCheck</h1>
+    <p class="sub">Point your camera at a pet or pick a photo. A small AI model on your phone says <b>cat</b> or <b>dog</b>. Nothing leaves the phone.</p>
+  </header>
+</div>
+<nav class="crumbs"><a href="/">williemaize.com</a> › PetCheck</nav>
+<main>
+  <h2>Get it</h2>
+  <div class="card">
+    <p><span class="pill">Coming soon</span> on Google Play, for Android 9 and newer. Free, with no ads and no in-app purchases.</p>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="card">
+    <ul>
+      <li><b>Camera:</b> live answers while you point the phone at a cat or a dog.</li>
+      <li><b>Photo:</b> pick one picture from your gallery with Android's photo picker. The app sees only the photo you choose.</li>
+      <li><b>Self-check:</b> runs six bundled test photos and compares the scores with the ones the model gave on a computer, so you can see it behaves the same on your phone.</li>
+    </ul>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="card">
+    <p>The model is a ResNet-18 image classifier trained on the Oxford-IIIT Pet dataset, shrunk to 8-bit numbers (11 MB) and run with ONNX Runtime directly on the phone's processor. The app has no internet permission at all, so it couldn't send a photo anywhere even if it tried.</p>
+  </div>
+
+  <h2>How good it is, and where it isn't</h2>
+  <div class="card">
+    <table>
+      <tr><th>Test</th><td>3,669 photos the model never saw in training (the dataset's official test split)</td></tr>
+      <tr><th>Accuracy</th><td>96.5% (cat vs dog)</td></tr>
+      <tr><th>Speed</th><td>About 10 ms per photo on one core of a desktop processor; phones vary</td></tr>
+    </table>
+    <ul>
+      <li>It only knows two answers. Show it a rabbit, a horse or a toaster and it will still say cat or dog, so read the percentage: a low score means "not sure".</li>
+      <li>It was trained on clear pet photos. Dark, blurry or far-away shots, and cartoons, are harder.</li>
+      <li>It doesn't tell breeds apart yet.</li>
+    </ul>
+  </div>
+
+  <h2>Privacy</h2>
+  <div class="card">
+    <p>No data is collected or shared. Camera frames and photos are processed in memory and thrown away. No account, analytics, ads or crash reporting. <a href="/petcheck/privacy/">Read the privacy policy</a>.</p>
+  </div>
+
+  <h2>Credits</h2>
+  <div class="card">
+    <ul>
+      <li>Training data and the bundled test photos: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">The Oxford-IIIT Pet Dataset</a> (O. M. Parkhi, A. Vedaldi, A. Zisserman, C. V. Jawahar, 2012), licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+      <li>On-device inference: <a href="https://onnxruntime.ai/">ONNX Runtime</a> (MIT License).</li>
+    </ul>
+  </div>
+
+  <h2>Support</h2>
+  <div class="card">
+    <p>Questions, bugs or a photo it got wrong? Email <a href="mailto:business@williemaize.com">business@williemaize.com</a>.</p>
+  </div>
+</main>
+<footer>© 2026 Willie Man · <a href="/">williemaize.com</a> · No trackers on this page</footer>
+</body>
+</html>
